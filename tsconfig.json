@@ -1,0 +1,40 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["dom", "dom.iterable", "es2022"],
+    "allowJs": false,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "preserve",
+    "incremental": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "paths": {
+      "@/*": ["./*"]
+    }
+  },
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
+  "exclude": [
+    "node_modules",
+    "components/activity/index.tsx",
+    "components/dashboard/index.tsx",
+    "components/kanban/index.tsx",
+    "components/layout/**/*",
+    "components/providers/index.tsx",
+    "components/timeline/index.tsx",
+    "lib/validators.ts",
+    "server/router-helpers.ts",
+    "server/trpc-context.ts",
+    "server/routers/_app.ts",
+    "store/ui-store.ts"
+  ]
+}
