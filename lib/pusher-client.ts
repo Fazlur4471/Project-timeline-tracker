@@ -15,7 +15,7 @@ export function getPusherClient() {
 
   if (!pusherClient) {
     pusherClient = new Pusher(process.env.NEXT_PUBLIC_PUSHER_KEY, {
-      cluster: process.env.NEXT_PUBLIC_PUSHER_CLUSTER,
+      cluster: process.env.NEXT_PUBLIC_PUSHER_CLUSTER ?? "ap2",
       authEndpoint: "/api/pusher/auth"
     });
   }

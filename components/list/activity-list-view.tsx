@@ -53,7 +53,7 @@ export function ActivityListView({
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
-  const [bulkStatus, setBulkStatus] = useState(ActivityStatus.IN_PROGRESS);
+  const [bulkStatus, setBulkStatus] = useState<ActivityStatus>(ActivityStatus.IN_PROGRESS);
 
   const filtered = activities.filter((activity) => {
     const matchesSearch =

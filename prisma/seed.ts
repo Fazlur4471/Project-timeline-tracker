@@ -15,6 +15,7 @@ async function main() {
   await prisma.comment.deleteMany();
   await prisma.activity.deleteMany();
   await prisma.project.deleteMany();
+  await prisma.userPreference.deleteMany();
   await prisma.user.deleteMany();
 
   const [admin, manager, member] = await Promise.all([
@@ -25,8 +26,12 @@ async function main() {
         email: "avery@example.com",
         role: Role.ADMIN,
         avatarUrl: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=300&q=80",
-        emailNotifications: true,
-        slackNotifications: true
+        preferences: {
+          create: {
+            emailNotifications: true,
+            slackNotifications: true
+          }
+        }
       }
     }),
     prisma.user.create({
@@ -36,8 +41,12 @@ async function main() {
         email: "mason@example.com",
         role: Role.MANAGER,
         avatarUrl: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80",
-        emailNotifications: true,
-        slackNotifications: false
+        preferences: {
+          create: {
+            emailNotifications: true,
+            slackNotifications: false
+          }
+        }
       }
     }),
     prisma.user.create({
@@ -47,8 +56,12 @@ async function main() {
         email: "nina@example.com",
         role: Role.MEMBER,
         avatarUrl: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=300&q=80",
-        emailNotifications: true,
-        slackNotifications: false
+        preferences: {
+          create: {
+            emailNotifications: true,
+            slackNotifications: false
+          }
+        }
       }
     })
   ]);
@@ -282,24 +295,24 @@ async function main() {
     data: [
       {
         userId: member.id,
-        activityId: activities[1].id,
         type: NotificationType.MENTION,
         title: "Mentioned in QA checklist",
-        message: "Avery Quinn mentioned you in a comment."
+        message: "Avery Quinn mentioned you in a comment.",
+        link: `/activities/${activities[1].id}`
       },
       {
         userId: admin.id,
-        activityId: activities[6].id,
         type: NotificationType.MENTION,
         title: "Mentioned in cutover plan",
-        message: "Nina Patel mentioned you in a comment."
+        message: "Nina Patel mentioned you in a comment.",
+        link: `/activities/${activities[6].id}`
       },
       {
         userId: admin.id,
-        activityId: activities[4].id,
         type: NotificationType.OVERDUE,
         title: "Activity overdue",
-        message: "\"Support staffing plan\" is overdue."
+        message: "\"Support staffing plan\" is overdue.",
+        link: `/activities/${activities[4].id}`
       }
     ]
   });

@@ -25,6 +25,16 @@ const viewLabels = [
   { value: "timeline", label: "Timeline" }
 ] as const;
 
+type CreateActivityFormState = {
+  title: string;
+  description: string;
+  startDate: string;
+  dueDate: string;
+  status: ActivityStatus;
+  priority: Priority;
+  assigneeId: string;
+};
+
 export function ProjectWorkspace({ projectId }: { projectId: string }) {
   const { projectView, setProjectView, selectedActivityId, setSelectedActivityId, drawerOpen, setDrawerOpen } =
     useActivityUiStore();
@@ -32,7 +42,7 @@ export function ProjectWorkspace({ projectId }: { projectId: string }) {
   const usersQuery = api.user.list.useQuery();
   const activitiesQuery = api.activity.list.useQuery({ projectId });
   const meQuery = api.user.me.useQuery();
-  const [createForm, setCreateForm] = useState({
+  const [createForm, setCreateForm] = useState<CreateActivityFormState>({
     title: "",
     description: "",
     startDate: new Date().toISOString().slice(0, 10),

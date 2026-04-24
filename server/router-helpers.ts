@@ -1,4 +1,4 @@
-import { NotificationType, type Activity, type Prisma, type UserPreference } from "@prisma/client";
+import { NotificationType, Prisma, type Activity, type UserPreference } from "@prisma/client";
 import {
   createInAppNotification,
   postSlackNotification,
@@ -15,13 +15,16 @@ export async function writeAuditLog(input: {
   oldValue?: Prisma.InputJsonValue | null;
   newValue?: Prisma.InputJsonValue | null;
 }) {
+  const normalizeJson = (value: Prisma.InputJsonValue | null | undefined) =>
+    value === null ? Prisma.JsonNull : value;
+
   return db.auditLog.create({
     data: {
       activityId: input.activityId,
       userId: input.userId,
       action: input.action,
-      oldValue: input.oldValue,
-      newValue: input.newValue
+      oldValue: normalizeJson(input.oldValue),
+      newValue: normalizeJson(input.newValue)
     }
   });
 }
