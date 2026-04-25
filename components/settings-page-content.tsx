@@ -37,9 +37,9 @@ export function SettingsPageContent() {
       return;
     }
 
-    setSlackWebhookUrl(me.slackWebhookUrl ?? "");
-    setEmailNotifications(me.emailNotifications);
-    setSlackNotifications(me.slackNotifications);
+    setSlackWebhookUrl(me.preferences?.slackWebhookUrl ?? "");
+    setEmailNotifications(me.preferences?.emailNotifications ?? true);
+    setSlackNotifications(me.preferences?.slackNotifications ?? false);
   }, [me]);
 
   return (

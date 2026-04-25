@@ -24,15 +24,21 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
-  return (
-    <ClerkProvider>
-      <html lang="en" suppressHydrationWarning>
-        <body className={`${bodyFont.variable} ${displayFont.variable} font-sans`}>
-          <ThemeProvider>
-            <TrpcProvider>{children}</TrpcProvider>
-          </ThemeProvider>
-        </body>
-      </html>
-    </ClerkProvider>
+  const hasValidClerkKeys =
+    Boolean(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY) &&
+    Boolean(process.env.CLERK_SECRET_KEY) &&
+    !String(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY).includes("replace_me") &&
+    !String(process.env.CLERK_SECRET_KEY).includes("replace_me");
+
+  const app = (
+    <html lang="en" suppressHydrationWarning>
+      <body className={`${bodyFont.variable} ${displayFont.variable} font-sans`}>
+        <ThemeProvider>
+          <TrpcProvider>{children}</TrpcProvider>
+        </ThemeProvider>
+      </body>
+    </html>
   );
+
+  return hasValidClerkKeys ? <ClerkProvider>{app}</ClerkProvider> : app;
 }

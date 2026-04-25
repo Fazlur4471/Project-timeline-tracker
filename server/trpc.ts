@@ -22,14 +22,11 @@ const timingMiddleware = t.middleware(async ({ next, path }) => {
   const result = await next();
   const durationMs = performance.now() - start;
 
-  return {
-    ...result,
-    meta: {
-      ...result.meta,
-      path,
-      durationMs
-    }
-  };
+  if (process.env.NODE_ENV === "development") {
+    console.info(`[tRPC] ${path} ${Math.round(durationMs)}ms`);
+  }
+
+  return result;
 });
 
 const authMiddleware = t.middleware(async ({ ctx, next }) => {

@@ -1,6 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
+import type { Route } from "next";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { LayoutDashboard, ListChecks, Settings, UserCircle2 } from "lucide-react";
@@ -22,11 +23,14 @@ const navItems = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { href: "/projects", label: "Projects", icon: ListChecks },
   { href: "/settings", label: "Settings", icon: Settings }
-];
+] as const satisfies ReadonlyArray<{ href: Route; label: string; icon: typeof LayoutDashboard }>;
 
 export function AppShell({ title, subtitle, children }: AppShellProps) {
   const pathname = usePathname();
   const projects = api.project.list.useQuery();
+  const hasClerkPublishableKey =
+    Boolean(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY) &&
+    !String(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY).includes("replace_me");
 
   return (
     <div className="min-h-screen px-4 py-4 lg:px-6">
@@ -62,7 +66,7 @@ export function AppShell({ title, subtitle, children }: AppShellProps) {
               {projects.data?.slice(0, 6).map((project) => (
                 <Link
                   key={project.id}
-                  href={`/projects/${project.id}`}
+                  href={`/projects/${project.id}` as Route}
                   className="block rounded-2xl border border-transparent px-4 py-3 text-sm hover:border-border hover:bg-accent/40"
                 >
                   <p className="font-medium">{project.name}</p>
@@ -84,7 +88,11 @@ export function AppShell({ title, subtitle, children }: AppShellProps) {
               <ThemeToggle />
               <div className="flex items-center gap-3 rounded-full border px-3 py-2">
                 <UserCircle2 className="h-4 w-4 text-muted-foreground" />
-                <UserButton afterSignOutUrl="/sign-in" />
+                {hasClerkPublishableKey ? (
+                  <UserButton afterSignOutUrl="/sign-in" />
+                ) : (
+                  <span className="text-xs text-muted-foreground">Auth not configured</span>
+                )}
               </div>
             </div>
           </Card>

@@ -16,6 +16,7 @@ async function main() {
   await prisma.comment.deleteMany();
   await prisma.activity.deleteMany();
   await prisma.project.deleteMany();
+  await prisma.userPreference.deleteMany();
   await prisma.user.deleteMany();
 
   const [admin, manager, member] = await Promise.all([
@@ -29,8 +30,12 @@ async function main() {
         preferences: {
           create: {
             emailNotifications: true,
+<<<<<<< HEAD
             slackNotifications: true,
             slackWebhookUrl: "https://hooks.slack.com/services/demo/admin"
+=======
+            slackNotifications: true
+>>>>>>> origin/codex-handoff-runbook-fixes
           }
         }
       }
@@ -312,7 +317,11 @@ async function main() {
         userId: admin.id,
         type: NotificationType.OVERDUE,
         title: "Activity overdue",
+<<<<<<< HEAD
         message: '"Support staffing plan" is overdue.',
+=======
+        message: "\"Support staffing plan\" is overdue.",
+>>>>>>> origin/codex-handoff-runbook-fixes
         link: `/activities/${activities[4].id}`
       }
     ]

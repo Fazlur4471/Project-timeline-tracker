@@ -96,31 +96,33 @@ export function TimelineView({
       return;
     }
 
+    const activeDrag = dragState;
+
     function handleMove(event: MouseEvent) {
       if (!containerRef.current) {
         return;
       }
 
       const width = containerRef.current.getBoundingClientRect().width || 1;
-      const dayDelta = Math.round(((event.clientX - dragState.startX) / width) * totalDays);
+      const dayDelta = Math.round(((event.clientX - activeDrag.startX) / width) * totalDays);
 
-      let nextStart = dragState.originalStart;
-      let nextDue = dragState.originalDue;
+      let nextStart = activeDrag.originalStart;
+      let nextDue = activeDrag.originalDue;
 
-      if (dragState.mode === "move") {
-        nextStart = addDays(dragState.originalStart, dayDelta);
-        nextDue = addDays(dragState.originalDue, dayDelta);
+      if (activeDrag.mode === "move") {
+        nextStart = addDays(activeDrag.originalStart, dayDelta);
+        nextDue = addDays(activeDrag.originalDue, dayDelta);
       }
 
-      if (dragState.mode === "start") {
-        nextStart = addDays(dragState.originalStart, dayDelta);
+      if (activeDrag.mode === "start") {
+        nextStart = addDays(activeDrag.originalStart, dayDelta);
         if (nextStart > nextDue) {
           nextStart = nextDue;
         }
       }
 
-      if (dragState.mode === "end") {
-        nextDue = addDays(dragState.originalDue, dayDelta);
+      if (activeDrag.mode === "end") {
+        nextDue = addDays(activeDrag.originalDue, dayDelta);
         if (nextDue < nextStart) {
           nextDue = nextStart;
         }
@@ -138,19 +140,19 @@ export function TimelineView({
     }
 
     async function handleUp() {
-      if (dragState.previewStart.getTime() !== dragState.originalStart.getTime() || dragState.previewDue.getTime() !== dragState.originalDue.getTime()) {
+      if (activeDrag.previewStart.getTime() !== activeDrag.originalStart.getTime() || activeDrag.previewDue.getTime() !== activeDrag.originalDue.getTime()) {
         utils.activity.list.setData(undefined, (current) =>
           current?.map((item) =>
-            item.id === dragState.activityId
-              ? { ...item, startDate: dragState.previewStart, dueDate: dragState.previewDue }
+            item.id === activeDrag.activityId
+              ? { ...item, startDate: activeDrag.previewStart, dueDate: activeDrag.previewDue }
               : item,
           ),
         );
 
         await updateActivity.mutateAsync({
-          id: dragState.activityId,
-          startDate: dragState.previewStart,
-          dueDate: dragState.previewDue
+          id: activeDrag.activityId,
+          startDate: activeDrag.previewStart,
+          dueDate: activeDrag.previewDue
         });
       }
 
